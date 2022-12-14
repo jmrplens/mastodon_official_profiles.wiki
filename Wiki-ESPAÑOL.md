@@ -1,5 +1,3 @@
-[WORKING]
-
 Bienvenidx a la wiki del repositorio [mastodon_official_profiles](https://github.com/jmrplens/mastodon_official_profiles).
 
 Aquí podrás encontrar información sobre el funcionamiento interno del repositorio, la automatización para generar los textos informativos y las tablas, etc.
