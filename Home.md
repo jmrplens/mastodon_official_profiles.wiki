@@ -107,7 +107,21 @@ jobs:
 
 ## Archivos automatizados
 
+Los archivos que se generan automáticamente son:
+
+- [README.md](https://github.com/jmrplens/mastodon_official_profiles/blob/main/README.md)
+- [README_EN.md](https://github.com/jmrplens/mastodon_official_profiles/blob/main/README_EN.md)
+- [README_ES.md](https://github.com/jmrplens/mastodon_official_profiles/blob/main/README_ES.md)
+- [MAIN.csv](https://github.com/jmrplens/mastodon_official_profiles/blob/main/MAIN.csv)
+- [docs/MAIN_web.csv](https://github.com/jmrplens/mastodon_official_profiles/blob/main/docs/MAIN_web.csv)
+- [.resources/information/DATABASE_PROFILES_NUM_EN.svg](https://github.com/jmrplens/mastodon_official_profiles/blob/main/.resources/information/DATABASE_PROFILES_NUM_EN.svg)
+- [.resources/information/DATABASE_PROFILES_NUM_ES.svg](https://github.com/jmrplens/mastodon_official_profiles/blob/main/.resources/information/DATABASE_PROFILES_NUM_ES.svg)
+
+Algunas partes de estos archivos se cargan desde la carpeta [.resources](https://github.com/jmrplens/mastodon_official_profiles/tree/main/.resources), como las distintas partes de los README (cabecera, cuerpo, pie, etc).
+
 ### Tablas
+
+Las tablas que muestran las cuentas de mastodon en los `README` según categoría y países se generan con la función `_generate` que se encuentra en el archivo [`makereadmes.py`](https://github.com/jmrplens/mastodon_official_profiles/blob/main/makereadmes.py).
 
 ### Colaboradorxs
 
@@ -117,7 +131,7 @@ Se estructura del siguiente modo:
 1. `name` - Nombre
 2. `avatar` - Fotografia a mostrar
 3. `github_user` - Si es usuario de GitHub, al añadir su usuario se mostrará un botón para ver las aportaciones realizadas.
-4. `links` - Una lista de enlaces: web, redes sociales, etc. Se debe escribir el servicio en minusculas: `web`, `mastodon`, `instagram`, etc.
+4. `links` - Una lista de enlaces: web, redes sociales, etc. Se debe escribir el servicio en minúsculas: `web`, `mastodon`, `instagram`, etc.
 
 Es importante mantener la tabulación, sino no se cargarán correctamente los datos. Se puede omitir cualquier dato si no se quiere incluir.
 
@@ -160,3 +174,7 @@ Es importante mantener la tabulación, sino no se cargarán correctamente los da
 La función que procesa estos datos se encuentra en [`makereadmes.py`](https://github.com/jmrplens/mastodon_official_profiles/blob/main/makereadmes.py), la función se llama `_contributors_table`, se ejecuta desde la función `_makefooter` que se utiliza en las funciones para crear el `README` principal y los `README` en inglés y en español. 
 
 ### README's
+
+Como en las anteriores automatizaciones, los archivos `README` se generan con una función ubicada en el script [`makereadmes.py`](https://github.com/jmrplens/mastodon_official_profiles/blob/main/makereadmes.py).
+
+En el caso del `README` principal, la función que lo crea es `create_main_readme` y los `README_xx` en inglés y español los crea la función `create_localised_readme`.
