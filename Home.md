@@ -4,6 +4,23 @@ Bienvenidx a la wiki del repositorio [mastodon_official_profiles](https://github
 
 Aquí podrás encontrar información sobre el funcionamiento interno del repositorio, la automatización para generar los textos informativos y las tablas, etc.
 
+## ¿Como colaborar?
+
+Realiza un [fork](https://docs.github.com/es/get-started/quickstart/fork-a-repo) y edita el repositorio en tu cuenta, cuando hayas terminado los cambios [propón los cambios](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) en este repositorio para que se puedan incorporar.
+
+- Para añadir nuevas cuentas, edita el archivo ".csv" que corresponda con los datos de cada columna (puedes omitir algunos, pero nombre, cuenta de mastodon, país y fecha de creación son obligatorios). Si no existe aun la categoría o el país en la base de datos, crea el nuevo archivo o carpeta.
+
+- Puedes colaborar mejorando el código que automatiza la creación de los archivos `README` o mejorando la [web de la tabla dinámica](https://jmrplens.github.io/mastodon_official_profiles/)
+
+- Si tienes alguna otra aportación siempre será bienvenida, esto trata de construirlo en comunidad.
+
+## Datos .CSV
+
+Los datos se organizan en archivos `csv`, cada archivo corresponde a una categoría y estos archivo están agrupados en carpetas de cada país.
+Si vas a añadir cuentas a la base de datos, edita los archivos `csv` que hay en las carpetas de los países, los otros `csv` (`MAIN.csv` y `MAIN_web.csv`) se regeneran automáticamente uniendo los archivos de cada país.
+
+También puedes crear nuevas carpetas para países o nuevos archivos para categorías, siéntete libre de aportar cualquier cosa.
+
 ## Automatización
 
 La automatización permite actualizar los archivos `README` del repositorio utilizando los archivos `.csv` y otros archivos como `CONTRIBUTORS.yml`.
@@ -139,5 +156,7 @@ Es importante mantener la tabulación, sino no se cargarán correctamente los da
     twitter: https://twitter.com/TuSocialMedia
     facebook: https://www.facebook.com/TuSocialMediaCiencia
 ```
+
+La función que procesa estos datos se encuentra en [`makereadmes.py`](https://github.com/jmrplens/mastodon_official_profiles/blob/main/makereadmes.py), la función se llama `_contributors_table`, se ejecuta desde la función `_makefooter` que se utiliza en las funciones para crear el `README` principal y los `README` en inglés y en español. 
 
 ### README's
